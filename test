@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Learning Style Quiz</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to right, #74ebd5, #9face6);
+      color: #333;
+      text-align: center;
+      padding: 40px;
+    }
+    .quiz-box {
+      background: white;
+      border-radius: 10px;
+      padding: 20px;
+      max-width: 600px;
+      margin: auto;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+    button {
+      display: block;
+      width: 100%;
+      margin: 10px 0;
+      padding: 12px;
+      border: none;
+      border-radius: 6px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    button:hover {
+      background-color: #74ebd5;
+      color: white;
+    }
+    #result {
+      margin-top: 20px;
+      font-weight: bold;
+      font-size: 18px;
+    }
+  </style>
+</head>
+<body>
+  <div class="quiz-box">
+    <h1>Learning Style Quiz</h1>
+    <p id="question">Click start to begin!</p>
+    <div id="answers"></div>
+    <button onclick="nextQuestion()" id="startBtn">Start Quiz</button>
+    <div id="result"></div>
+  </div>
+
+  <script>
+    const questions = [
+      "How do you best remember information?",
+      "When learning something new, what helps you most?",
+      "How do you prefer to study?",
+      "What type of class activity do you enjoy?",
+      "How do you recall directions?",
+      "What do you do when assembling something?",
+      "How do you enjoy entertainment?",
+      "How do you solve problems?",
+      "What helps you focus?",
+      "How do you prefer presentations?"
+    ];
+
+    const options = [
+      [
+        {text:"Seeing diagrams/pictures", style:"Visual"},
+        {text:"Listening to explanations", style:"Auditory"},
+        {text:"Reading notes/books", style:"Reading/Writing"},
+        {text:"Doing hands-on activities", style:"Kinesthetic"}
+      ],
+      [
+        {text:"Watching a video", style:"Visual"},
+        {text:"Listening to a lecture", style:"Auditory"},
+        {text:"Reading a manual", style:"Reading/Writing"},
+        {text:"Practicing it yourself", style:"Kinesthetic"}
+      ],
+      [
+        {text:"Highlighting charts", style:"Visual"},
+        {text:"Recording/replaying notes", style:"Auditory"},
+        {text:"Writing summaries", style:"Reading/Writing"},
+        {text:"Doing experiments", style:"Kinesthetic"}
+      ],
+      [
+        {text:"Looking at slides", style:"Visual"},
+        {text:"Group discussions", style:"Auditory"},
+        {text:"Reading assignments", style:"Reading/Writing"},
+        {text:"Lab work", style:"Kinesthetic"}
+      ],
+      [
+        {text:"By looking at a map", style:"Visual"},
+        {text:"By hearing instructions", style:"Auditory"},
+        {text:"By reading written steps", style:"Reading/Writing"},
+        {text:"By walking the route", style:"Kinesthetic"}
+      ],
+      [
+        {text:"Look at diagrams", style:"Visual"},
+        {text:"Listen to someone explain", style:"Auditory"},
+        {text:"Read the instructions", style:"Reading/Writing"},
+        {text:"Try it hands-on", style:"Kinesthetic"}
+      ],
+      [
+        {text:"Watching movies", style:"Visual"},
+        {text:"Listening to music/podcasts", style:"Auditory"},
+        {text:"Reading books/articles", style:"Reading/Writing"},
+        {text:"Playing sports/games", style:"Kinesthetic"}
+      ],
+      [
+        {text:"Draw it out", style:"Visual"},
+        {text:"Talk it through", style:"Auditory"},
+        {text:"Write it down", style:"Reading/Writing"},
+        {text:"Act it out physically", style:"Kinesthetic"}
+      ],
+      [
+        {text:"Visual aids", style:"Visual"},
+        {text:"Listening quietly", style:"Auditory"},
+        {text:"Reading silently", style:"Reading/Writing"},
+        {text:"Moving around", style:"Kinesthetic"}
+      ],
+      [
+        {text:"Charts/graphics", style:"Visual"},
+        {text:"Spoken explanations", style:"Auditory"},
+        {text:"Handouts", style:"Reading/Writing"},
+        {text:"Demonstrations", style:"Kinesthetic"}
+      ]
+    ];
+
+    let currentQuestion = -1;
+    let scores = {Visual:0, Auditory:0, "Reading/Writing":0, Kinesthetic:0};
+
+    function nextQuestion() {
+      currentQuestion++;
+      document.getElementById("startBtn").style.display = "none";
+      if (currentQuestion < questions.length) {
+        document.getElementById("question").innerText = questions[currentQuestion];
+        const answersDiv = document.getElementById("answers");
+        answersDiv.innerHTML = "";
+        options[currentQuestion].forEach(opt => {
+          const btn = document.createElement("button");
+          btn.innerText = opt.text;
+          btn.onclick = () => {
+            scores[opt.style]++;
+            nextQuestion();
+          };
+          answersDiv.appendChild(btn);
+        });
+      } else {
+        showResult();
+      }
+    }
+
+    function showResult() {
+      document.getElementById("question").innerText = "Quiz Finished!";
+      document.getElementById("answers").innerHTML = "";
+      let total = Object.values(scores).reduce((a,b)=>a+b,0);
+      let resultText = "";
+      for (let style in scores) {
+        let percent = ((scores[style]/total)*100).toFixed(2);
+        resultText += `${style}: ${percent}%<br>`;
+      }
+      let dominant = Object.keys(scores).reduce((a,b)=> scores[a] >= scores[b] ? a : b);
+      resultText += `<br>Your dominant learning style is: <b>${dominant}</b>`;
+      document.getElementById("result").innerHTML = resultText;
+    }
+  </script>
+</body>
+</html>
